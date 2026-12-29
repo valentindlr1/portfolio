@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Papel de libro contable: fondo verde pálido, tinta verde oscura, margen rojo */
+@theme {
+  --breakpoint-ledger: 56rem;
+  --color-paper: #e6efe6;
+  --color-sheet: #f6faf5;
+  --color-ink: #12312b;
+  --color-soft: #41605a;
+  --color-rule: #a9c4b3;
+  --color-margin: #c23b2b;
+  --color-link: #1b45a8;
+  --font-display: "Besley Variable", Georgia, serif;
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+:focus-visible {
+  outline: 3px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+/* La hoja: columna de margen, línea roja doble y contenido */
+@layer components {
+.ledger {
+  --gutter: 1.25rem;
+  position: relative;
+  max-width: 70rem;
+  margin-inline: auto;
+}
+.ledger::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: var(--gutter);
+  width: 4px;
+  border-inline: 1px solid var(--color-margin);
+}
+.entry { padding-inline: calc(var(--gutter) + 1.25rem) 1.25rem; }
+
+@media (min-width: 56rem) {
+  .ledger { --gutter: 13rem; }
+  .entry {
+    display: grid;
+    grid-template-columns: 9.75rem minmax(0, 1fr);
+    column-gap: 4.25rem;
+    padding-inline: 1.25rem 2rem;
+  }
+}
+}
+
+.link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
