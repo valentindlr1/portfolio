@@ -1,27 +1,29 @@
 import { useEffect, useState } from "react";
-import { content, contact } from "./content.js";
-import Entry from "./components/Entry.jsx";
-import ExampleLedger from "./components/ExampleLedger.jsx";
-import NotifySimulator from "./components/NotifySimulator.jsx";
-import LocalTime from "./components/LocalTime.jsx";
+import { content, contact, type CaseText, type Lang } from "./content.ts";
+import Entry from "./components/Entry.tsx";
+import ExampleLedger from "./components/ExampleLedger.tsx";
+import NotifySimulator from "./components/NotifySimulator.tsx";
+import LocalTime from "./components/LocalTime.tsx";
 import mueblesImg from "./assets/muebles-producto.webp";
 
+const isLang = (value: string | null): value is Lang => value === "en" || value === "es";
+
 // Orden: ?lang= en la dirección, lo que eligió antes, el idioma del navegador.
-function initialLang() {
+function initialLang(): Lang {
   const fromUrl = new URLSearchParams(location.search).get("lang");
-  if (fromUrl in content) return fromUrl;
+  if (isLang(fromUrl)) return fromUrl;
   try {
     const saved = localStorage.getItem("lang");
-    if (saved in content) return saved;
+    if (isLang(saved)) return saved;
   } catch { /* sin almacenamiento: se sigue con el navegador */ }
   return navigator.language?.toLowerCase().startsWith("es") ? "es" : "en";
 }
 
-function Paragraphs({ items }) {
+function Paragraphs({ items }: { items: string[] }) {
   return items.map((p) => <p key={p} className="mt-3 max-w-[42rem]">{p}</p>);
 }
 
-function CaseHeader({ t }) {
+function CaseHeader({ t }: { t: CaseText }) {
   return (
     <Entry margin={<><p>{t.period}</p><p>{t.role}</p></>}>
       <h2 className="text-4xl font-bold sm:text-5xl">{t.name}</h2>
@@ -33,7 +35,7 @@ function CaseHeader({ t }) {
   );
 }
 
-function Stack({ label, items }) {
+function Stack({ label, items }: { label: string; items: string }) {
   return (
     <Entry margin={label} className="mt-12">
       <p className="max-w-[42rem]">{items}</p>
@@ -50,7 +52,7 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const changeLang = (next) => {
+  const changeLang = (next: Lang) => {
     setLang(next);
     try { localStorage.setItem("lang", next); } catch { /* no pasa nada si no se puede guardar */ }
   };

@@ -1,3 +1,68 @@
+import type { Reason } from "./lib/shouldNotify.ts";
+
+export type Lang = "en" | "es";
+export type SeenKey = "open" | "recent" | "never";
+export type NotifiedKey = "never" | "recent" | "old";
+
+type Link = [text: string, href: string];
+type Row = [step: string, usdt: string, price: string, ars: string];
+
+export interface LedgerText {
+  caption: string;
+  head: Row;
+  rows: Row[];
+  total: [label: string, amount: string];
+}
+
+export interface SimulatorText {
+  legend: string;
+  seen: string;
+  seenOptions: Record<SeenKey, string>;
+  notified: string;
+  notifiedOptions: Record<NotifiedKey, string>;
+  yes: string;
+  no: string;
+  reasons: Record<Reason, string>;
+}
+
+export interface CaseText {
+  name: string;
+  period: string;
+  role: string;
+  links: Link[];
+  summary: string;
+  hardTitle: string;
+  hard: string[];
+  stack: string;
+}
+
+export interface ContactText {
+  title: string;
+  text: string;
+  time: (time: string) => string;
+  diff: { same: string; ahead: (hours: string) => string; behind: (hours: string) => string };
+  hour: string;
+  hours: string;
+}
+
+// Los dos idiomas cumplen esta forma: si falta un texto en uno, el proyecto no compila.
+export interface SiteText {
+  cvFile: string;
+  skip: string;
+  nav: { work: string; contact: string };
+  hero: { title: string; intro: string; email: string; cv: string; facts: string[] };
+  arbitrack: CaseText & { ledger: LedgerText; builtTitle: string; built: string[]; note: string };
+  muebles: CaseText & {
+    imageAlt: string;
+    caption: string;
+    sim: SimulatorText;
+    moreTitle: string;
+    more: [title: string, text: string][];
+  };
+  stackLabel: string;
+  contactSection: ContactText;
+}
+
 // Todos los textos del sitio. Para cambiar algo, se edita acá en los dos idiomas.
 export const contact = {
   email: "valeherreradelarua@gmail.com",
@@ -10,7 +75,7 @@ const stacks = {
   muebles: "React, Vite, Tailwind CSS, Node.js, Express, PostgreSQL, Prisma, Cloudinary",
 };
 
-export const content = {
+export const content: Record<Lang, SiteText> = {
   en: {
     cvFile: "/cv/valentin-herrera-cv-en.pdf",
     skip: "Skip to content",

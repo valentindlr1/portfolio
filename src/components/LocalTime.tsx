@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import type { ContactText, Lang } from "../content.ts";
 
 const ZONE = "America/Argentina/Buenos_Aires";
 const MY_OFFSET = -180; // UTC-3, en minutos. Argentina no cambia la hora.
 
-export default function LocalTime({ t, lang }) {
+export default function LocalTime({ t, lang }: { t: ContactText; lang: Lang }) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 15000);

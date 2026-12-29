@@ -1,15 +1,24 @@
 import { useState } from "react";
-import { shouldNotify } from "../lib/shouldNotify.js";
+import type { NotifiedKey, SeenKey, SimulatorText } from "../content.ts";
+import { shouldNotify } from "../lib/shouldNotify.ts";
 
-const SEEN = { open: 0, recent: 5, never: null };
-const NOTIFIED = { never: null, recent: 10, old: 120 };
+const SEEN: Record<SeenKey, number | null> = { open: 0, recent: 5, never: null };
+const NOTIFIED: Record<NotifiedKey, number | null> = { never: null, recent: 10, old: 120 };
 
-function Choice({ name, label, options, value, onChange }) {
+interface ChoiceProps<K extends string> {
+  name: string;
+  label: string;
+  options: Record<K, string>;
+  value: K;
+  onChange: (key: K) => void;
+}
+
+function Choice<K extends string>({ name, label, options, value, onChange }: ChoiceProps<K>) {
   return (
     <fieldset>
       <legend className="mb-2 font-semibold">{label}</legend>
       <div className="flex flex-wrap gap-2">
-        {Object.entries(options).map(([key, text]) => (
+        {(Object.entries(options) as [K, string][]).map(([key, text]) => (
           <label
             key={key}
             className="cursor-pointer border border-ink px-3 py-2 leading-tight has-checked:bg-ink has-checked:text-sheet has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-link"
@@ -23,9 +32,9 @@ function Choice({ name, label, options, value, onChange }) {
   );
 }
 
-export default function NotifySimulator({ t }) {
-  const [seen, setSeen] = useState("never");
-  const [notified, setNotified] = useState("recent");
+export default function NotifySimulator({ t }: { t: SimulatorText }) {
+  const [seen, setSeen] = useState<SeenKey>("never");
+  const [notified, setNotified] = useState<NotifiedKey>("recent");
   const { send, reason } = shouldNotify({ seenAgo: SEEN[seen], notifiedAgo: NOTIFIED[notified] });
 
   return (

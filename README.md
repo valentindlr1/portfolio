@@ -10,12 +10,12 @@ Both products record money and orders, so the design borrows from an accounting 
 
 ## Built with
 
-React, Vite and Tailwind CSS. No backend and no UI library.
+React, TypeScript, Vite and Tailwind CSS, with tests in Vitest and Testing Library. No backend and no UI library.
 
 ## Some decisions
 
-- **A demo with the real rule.** The Muebles del Estero case lets you try how its chat decides whether to email someone about a new message. It follows the same logic as the store, in [`src/lib/shouldNotify.js`](./src/lib/shouldNotify.js).
-- **Two languages, one file.** All the text lives in [`src/content.js`](./src/content.js). The site follows the browser's language, remembers the visitor's choice, and accepts `?lang=en` or `?lang=es` in the link.
+- **A demo with the real rule.** The Muebles del Estero case lets you try how its chat decides whether to email someone about a new message. It follows the same logic as the store, in [`src/lib/shouldNotify.ts`](./src/lib/shouldNotify.ts), and its time limits are covered by tests.
+- **Two languages, one file.** All the text lives in [`src/content.ts`](./src/content.ts). The site follows the browser's language, remembers the visitor's choice, and accepts `?lang=en` or `?lang=es` in the link. If a text is missing in one language, the project does not compile.
 - **My time, compared to yours.** The contact section shows what time it is in Argentina and how many hours apart we are.
 - **Accessible by default.** It works with a keyboard, announces the demo's result to screen readers and respects the reduced motion setting.
 
@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` creates the production site in `dist/`.
+`npm test` runs the tests. `npm run build` checks the types and creates the production site in `dist/`.
 
 ## Contact
 

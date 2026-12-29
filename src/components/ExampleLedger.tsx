@@ -1,4 +1,6 @@
-export default function ExampleLedger({ t }) {
+import type { LedgerText } from "../content.ts";
+
+export default function ExampleLedger({ t }: { t: LedgerText }) {
   return (
     <div className="mt-8 max-w-[42rem] overflow-x-auto">
       <table className="w-full border-collapse tabular-nums">
